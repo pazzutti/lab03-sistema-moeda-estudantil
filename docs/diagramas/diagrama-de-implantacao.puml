@@ -1,0 +1,105 @@
+@startuml diagrama_de_implantacao
+' =====================================================================
+' Sistema de Moeda Estudantil
+' Diagrama de Implantação
+' Fonte versionada em docs/diagramas/diagrama-de-implantacao.puml
+' Derivado dos Dockerfiles (src/backend e src/frontend) e dos .env.example.
+'
+' Decisões de implantação:
+' - Frontend e backend são imagens Docker separadas (node:24-slim), cada
+'   uma em seu contêiner: Next.js na porta 3001 e API NestJS na 3000.
+' - As páginas rodam no navegador e chamam a API direto (CORS); o servidor
+'   do Next.js só entrega as páginas e os arquivos estáticos.
+' - O SQLite é embarcado no processo da API (better-sqlite3): não há
+'   servidor de banco, só o arquivo moeda.sqlite num volume persistente.
+' - A recarga semestral roda no próprio processo da API (verificação a
+'   cada 1 h), sem agendador externo.
+' =====================================================================
+
+skinparam shadowing false
+skinparam ranksep 70
+skinparam nodesep 45
+skinparam node {
+  BackgroundColor #F5F5F5
+  BorderColor #444444
+}
+skinparam artifact {
+  BackgroundColor #FDFDFD
+  BorderColor #444444
+}
+skinparam database {
+  BackgroundColor #FDFDFD
+  BorderColor #444444
+}
+skinparam storage {
+  BackgroundColor #FDFDFD
+  BorderColor #888888
+}
+skinparam cloud {
+  BackgroundColor #FDFDFD
+  BorderColor #444444
+}
+
+actor "Usuário\n(Aluno / Professor / Empresa)" as Usuario
+
+' ============================ CLIENTE ===============================
+node "Dispositivo do Usuário" as Dispositivo <<device>> {
+  node "Navegador Web" as Navegador <<execution environment>> {
+    artifact "Páginas React\n(bundle Next.js)" as Bundle
+    artifact "localStorage\n(sessão + token JWT)" as Sessao
+  }
+}
+
+' ===================== PLATAFORMA DE CONTÊINERES =====================
+node "Plataforma de Contêineres\n(Railway ou Docker)" as Plataforma <<execution environment>> {
+
+  node "Contêiner Backend\n(imagem node:24-slim)" as CBack <<container>> {
+    node "Node.js 24" as NodeBack <<execution environment>> {
+      artifact "dist/main.js\n(API REST NestJS 12)" as Api
+    }
+    storage "Volume persistente\n/app/data" as Volume {
+      database "moeda.sqlite\n(SQLite)" as BD
+    }
+    artifact EnvBack <<deployment spec>> [
+      <b>Configuração do backend</b>
+      ----
+      PORT=3000
+      DB_DATABASE=/app/data/moeda.sqlite
+      JWT_SECRET (token expira em 8 h)
+      MAILTRAP_API_TOKEN
+      MAILTRAP_TEST_INBOX_ID (opcional)
+      MAIL_FROM
+    ]
+  }
+
+  node "Contêiner Frontend\n(imagem node:24-slim)" as CFront <<container>> {
+    node "Node.js 24" as NodeFront <<execution environment>> {
+      artifact "Next.js 16 standalone\n(server.js + .next/static)" as NextServer
+    }
+    artifact EnvFront <<deployment spec>> [
+      <b>Configuração do frontend</b>
+      ----
+      NEXT_PUBLIC_API_URL
+      (URL da API, embutida no build)
+      PORT=3001
+    ]
+  }
+}
+
+' ========================= SISTEMA EXTERNO ==========================
+cloud "Mailtrap" as Mailtrap <<sistema externo>> {
+  node "Email API /\nEmail Sandbox" as MailtrapApi
+}
+
+' ============================ CONEXÕES ==============================
+Usuario --> Navegador
+Bundle .right.> Sessao : lê token
+Navegador --> NodeFront : HTTPS :3001\npáginas e estáticos
+Navegador --> NodeBack : HTTPS :3000\nREST + JSON\nBearer JWT
+Api --> BD : better-sqlite3 / TypeORM\n(arquivo, mesmo processo)
+NodeBack --> Mailtrap : HTTPS (REST)\nmoedas recebidas e\ncupom com QR code
+
+EnvFront .up.> NextServer : <<deploy>>
+EnvBack .up.> Api : <<deploy>>
+
+@enduml

@@ -15,7 +15,7 @@ actor Aluno
 actor Professor
 actor "Empresa Parceira" as Empresa
 participant "Frontend\n(Next.js)" as Frontend
-participant "Backend\n(AuthGuard + Controllers +\nServices + Repositories)" as API
+participant "Backend\n(Controllers +\nServices + Repositories)" as API
 database "Banco de Dados" as BD
 participant "Mailtrap" as Mailtrap <<sistema externo>>
 
@@ -46,15 +46,6 @@ alt credenciais válidas
   Frontend -> Frontend : guarda sessão
 else inválidas
   API --> Frontend : 401 "Login ou senha inválidos."
-end
-
-note over Frontend, API : Daqui em diante toda requisição leva\nAuthorization: Bearer <token> e passa pelo AuthGuard
-Frontend -> API : requisição autenticada
-API -> API : AuthGuard: verifyAsync(token)
-alt token inválido ou expirado
-  API --> Frontend : 401 → volta para o login
-else válido
-  API -> API : segue com request.usuario
 end
 
 == 3. Recarga semestral do professor (UC12) ==

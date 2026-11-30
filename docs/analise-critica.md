@@ -76,14 +76,23 @@ O repositório foi criado a partir de um *setup* do backend, juntando as pastas 
 
 ## 🔧 Ambiente de Desenvolvimento
 
-> [!WARNING]
-> _A preencher._
+### ✅ Pontos positivos
+
+| Área | Observação |
+| :--- | :--- |
+| 🧰 **Framework** | Framework muito utilizado e de fácil entendimento. |
+
+### ⚠️ Pontos de atenção
+
+- 📖 A **documentação** é um pouco confusa, mas dá para entender.
 
 ---
 
 ## 💡 Sugestões
 
-> [!WARNING]
-> _A preencher._
+| Área | Problema | Sugestão |
+| :--- | :--- | :--- |
+| 🖥️ **Interface** | Interface confusa: a parte mais importante fica no final da página. | Criar uma página apenas para as **informações da conta**, separada do resgate. |
+| 📝 **Cadastro** | Não há aviso de que o cadastro foi criado, e o usuário precisa voltar à tela de login para entrar. | Exibir um **card de confirmação** do cadastro e redirecionar para a página de login. |
 
 ---

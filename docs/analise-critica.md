@@ -1,9 +1,38 @@
-Relatorio critico:
+# 📝 Relatório Crítico
 
-Organização github: O repositorio foi criado a partir de um setup do backend, juntanto pastas src e de test junto com diagramas e frontend. Foi criado uma pasta /docs e uma /diagramas, os diagramas deveriam estar dentro de /docs, /sprints também. /docs deveria ser o centro de todas as documentações. Não encontrei as contribuições, e o arquivo das sprints está duplicado.
+---
 
-Arquitetura e tecnologias: Bacana o uso de FastAPI e SQLAlchemy, usou ideal do next e mailtrap para e-mails. Sobre a arquitetura, o projeto ficou bem organizado, separando as funcionalidades e modulos de forma coesa
+## 📁 Organização do GitHub
 
-Ambiente de desenvolvimento:
+O repositório foi criado a partir de um *setup* do backend, juntando as pastas `src` e `test` com os diagramas e o frontend.
 
-Sugestões:
+**Pontos observados:**
+
+- Foram criadas as pastas `/docs` e `/diagramas` separadamente — os diagramas deveriam estar dentro de `/docs`.
+- A pasta `/sprints` também deveria estar dentro de `/docs`.
+- `/docs` deveria ser o **centro de toda a documentação** do projeto.
+- Não foram encontradas as **contribuições** dos integrantes.
+- O arquivo das *sprints* está **duplicado**.
+
+---
+
+## 🏗️ Arquitetura e Tecnologias
+
+**Pontos positivos:**
+
+- ✅ Bom uso de **FastAPI** e **SQLAlchemy** no backend.
+- ✅ Uso adequado de **Next.js** no frontend.
+- ✅ Integração com **Mailtrap** para envio de e-mails.
+- ✅ Arquitetura bem organizada, com funcionalidades e módulos separados de forma coesa.
+
+---
+
+## 💻 Ambiente de Desenvolvimento
+
+> _A preencher._
+
+---
+
+## 💡 Sugestões
+
+> _A preencher._
